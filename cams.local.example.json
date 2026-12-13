@@ -1,0 +1,14 @@
+[
+  {
+    "key": "buffalo_outer_harbor",
+    "name": "EXAMPLE - Buffalo Outer Harbor cam (replace with a real direct-image URL you've confirmed)",
+    "kind": "harbor",
+    "spot": "woodlawn",
+    "still_url": "https://example.com/path/to/latest.jpg",
+    "page_url": "https://example.com/camera-page",
+    "roi": [0.0, 0.45, 1.0, 1.0],
+    "bearing": 270,
+    "max_age_min": 30,
+    "note": "ROI must cover water only (exclude sky, beach, boats, timestamp bars). Bearing = direction camera looks."
+  }
+]

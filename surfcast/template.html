@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="glean-artifact-type" content="html">
+<title>Lake Erie Surf Outlook</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#14213d;--mute:#5b6b85;--line:#dfe6f0;--go:#2e9e5b;--mar:#d99a00;--mes:#c0603a;--acc:#2a6fdb;--hunch:#7a4fc7;--comm:#0f8b8d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:24px 0 8px}h3{font-size:13px;margin:12px 0 4px}
+.sub{color:var(--mute);font-size:12.5px}
+.banner{margin:12px 0;padding:9px 12px;border-radius:8px;font-size:13px;border:1px solid}
+.banner.demo{background:#fff4e5;border-color:#f0c27b;color:#6b4300}.banner.live{background:#e8f6ee;border-color:#9fd5b5;color:#14532d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.card .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.card .v{font-size:17px;font-weight:700;margin-top:2px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:9px;color:#fff;vertical-align:middle}
+.GO{background:var(--go)}.MARGINAL{background:var(--mar)}.MESSY{background:var(--mes)}.none{background:#8a97ad}
+.st{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:6px;border:1px solid;vertical-align:middle;margin-left:4px;letter-spacing:.02em}
+.st.listed{color:var(--acc);border-color:var(--acc)}.st.community{color:var(--comm);border-color:var(--comm)}.st.hunch{color:var(--hunch);border-color:var(--hunch);background:#f2ecfb}
+.vd{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px}
+.vd.corroborated{background:#dff3e7;color:#14532d}.vd.contradicted{background:#fde2e0;color:#8a1c12}.vd.mixed{background:#fff0cc;color:#6b4300}.vd.model-only{background:#e8ecf3;color:#4a5875}
+.cf{font-size:11px;color:var(--mute)}.cf.low{color:#b3261e;font-weight:600}
+.flag{display:inline-block;font-size:11px;padding:0 6px;margin:1px 3px 1px 0;border-radius:6px;background:#fdecea;color:#8a1c12;border:1px solid #f4c7c3}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--mute);text-transform:uppercase;background:#fafcff}
+tr:last-child td{border-bottom:0}
+.pw{font-weight:700;font-size:14px;white-space:nowrap}.sess{color:var(--mute);font-size:11.5px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px}
+.filters .lbl{font-size:11px;color:var(--mute);text-transform:uppercase;margin-right:2px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:4px 11px;cursor:pointer;font-size:12.5px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 8px 4px}
+#main{height:540px}
+.note{font-size:12.5px;color:var(--mute);margin:6px 2px}
+.legend span{margin-right:12px;font-size:12px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+a{color:var(--acc)}
+.foot{font-size:12px;color:var(--mute);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+/* hourly strip */
+.strip{display:grid;grid-template-columns:70px repeat(24,minmax(0,1fr));gap:2px;font-size:10.5px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.strip .d{color:var(--mute);align-self:center;font-weight:600}.strip .h{text-align:center;color:var(--mute);font-size:10px}
+.cell{height:30px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;background:#e9eef6;position:relative}
+.cell.GO{background:var(--go)}.cell.MARGINAL{background:var(--mar)}.cell.MESSY{background:var(--mes)}
+.cell.t0{color:#6c7a93;font-weight:500}.cell.night{background-image:repeating-linear-gradient(135deg,rgba(20,33,61,.10) 0 3px,transparent 3px 6px);opacity:.55}
+.cell.prime{outline:2px solid var(--ink);outline-offset:-2px;z-index:1}
+.cell.lowc{opacity:.55;border:1px dashed rgba(20,33,61,.55)}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:8px}
+.ev .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.ev img{width:100%;border-radius:6px;display:block;margin:6px 0}
+.mini{font-size:12px}.mini td,.mini th{padding:5px 8px}
+@media (max-width:720px){.strip{grid-template-columns:52px repeat(24,minmax(0,1fr));font-size:9px}.cell{height:24px}}
+@media print{.filters{display:none}body{background:#fff}}
+@page { size: auto !important; }
+</style></head><body><div class="wrap">
+<div data-glean-id="hdr"><h1>Lake Erie Surf Outlook</h1><div class="sub" id="sub"></div></div>
+<div id="banner" class="banner" data-glean-id="mode-banner"></div>
+<div class="cards" id="cards" data-glean-id="summary-cards"></div>
+
+<h2>Filter spots</h2>
+<div class="filters" id="fReg" data-glean-id="region-filter"></div>
+<div class="filters" id="fSt" data-glean-id="status-filter"></div>
+
+<h2>Best hours (tight windows, daylight only)</h2>
+<div class="note" style="margin-top:-4px">Bold = the <b>prime window</b> (≤4 h around the peak hour, ≥85% of peak score). Grey text = the whole rideable session it sits in.</div>
+<table data-glean-id="windows-table"><thead><tr><th>Prime window</th><th>Spot</th><th>Tier</th><th>Est. surf</th><th>Wind</th><th>Conf.</th><th>Evidence</th><th>Flags</th></tr></thead><tbody id="wbody"></tbody></table>
+<div id="wmore" class="note"></div>
+<div class="note legend"><span><i class="sw" style="background:var(--go)"></i>GO</span><span><i class="sw" style="background:var(--mar)"></i>MARGINAL</span><span><i class="sw" style="background:var(--mes)"></i>MESSY (big but wind-wrecked; experts)</span>
+<span><span class="st listed">listed</span> Surfline / Surf-Forecast</span><span><span class="st community">community</span> open sources</span><span><span class="st hunch">hunch</span> unlisted, unverified</span></div>
+
+<h2>Hour-by-hour across all visible spots</h2>
+<div class="filters" id="fSpan"></div>
+<div class="panel" data-glean-id="overview-heatmap"><div id="ov"></div></div>
+
+<h2>Spot detail</h2>
+<div class="filters"><label class="lbl" for="spotSel">Spot</label><select id="spotSel" data-glean-id="spot-select"></select></div>
+<div id="spotnote" class="note"></div>
+<h3>Hourly strip <span class="sub">(number = est. face ft · outlined = prime hour · dashed/faded = low confidence · hatched = night)</span></h3>
+<div class="strip" id="strip" data-glean-id="hourly-strip"></div>
+<div class="panel" data-glean-id="spot-chart" style="margin-top:10px"><div id="main"></div></div>
+<div class="note" id="noaaNote"></div>
+<div class="note" id="links"></div>
+<h3>Evidence for this spot</h3>
+<div class="ev" id="ev" data-glean-id="spot-evidence"></div>
+
+<h2>Evidence pipeline: what is live vs. what you still have to wire up</h2>
+<table class="mini" id="statusTbl" data-glean-id="status-table"></table>
+
+<h2>Camera & visual sources</h2>
+<table class="mini" id="camDir"></table>
+
+<h2>Known surfable days (hindcast check)</h2>
+<div id="leads"></div>
+
+<h2>Spot candidates beyond the listings</h2>
+<div id="cands"></div>
+
+<h2>Observations & checks</h2>
+<div id="obs" data-glean-id="observations"></div>
+<div class="foot" data-glean-id="caveats" id="foot"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script>
+const P = __PAYLOAD__;
+const COL={GO:'#2e9e5b',MARGINAL:'#d99a00',MESSY:'#c0603a'};
+const RANK={GO:3,MARGINAL:2,MESSY:1,'':0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const chip=t=>'<span class="chip '+(t||'none')+'">'+(t||'—')+'</span>';
+const flags=f=>f.map(x=>'<span class="flag">'+esc(x)+'</span>').join('');
+const stBadge=s=>'<span class="st '+s+'">'+s+'</span>';
+const vd=v=>'<span class="vd '+v+'">'+v+'</span>';
+const cf=c=>'<span class="cf '+(c==='low'?'low':'')+'">'+c+'</span>';
+$('sub').textContent='Times in Buffalo local time (ET) · generated '+P.meta.generated+' · forecast through '+P.meta.horizon+' · '+P.spots.length+' spots';
+const b=$('banner');b.className='banner '+(P.meta.mode==='live'?'live':'demo');b.innerHTML=P.meta.banner;
+
+// ---------- filters ----------
+const regions=[...new Set(P.spots.map(s=>s.region))];
+const F={reg:new Set(regions),st:new Set(['listed','community','hunch']),span:72};
+function mkFilter(el,items,set,render){
+  el.innerHTML='<span class="lbl">'+el.dataset.lbl+'</span>'+items.map(i=>'<button type="button" class="tab on" data-v="'+esc(i)+'">'+esc(i)+'</button>').join('');
+  el.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{const v=btn.dataset.v;if(set.has(v)){if(set.size>1)set.delete(v)}else set.add(v);
+    el.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',set.has(x.dataset.v)));render();}));}
+$('fReg').dataset.lbl='Region';$('fSt').dataset.lbl='Status';
+mkFilter($('fReg'),regions,F.reg,renderAll);mkFilter($('fSt'),['listed','community','hunch'],F.st,renderAll);
+$('fSpan').innerHTML='<span class="lbl">Heatmap range</span>'+[48,72,120,999].map(n=>'<button type="button" class="tab'+(n===72?' on':'')+'" data-n="'+n+'">'+(n===999?'All':'Next '+n+' h')+'</button>').join('');
+$('fSpan').querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{F.span=+btn.dataset.n;$('fSpan').querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===btn));drawHeat();}));
+const vis=()=>P.spots.filter(s=>F.reg.has(s.region)&&F.st.has(s.status));
+
+// ---------- cards + windows ----------
+function renderWindows(){
+  const all=[];vis().forEach(s=>s.windows.forEach(w=>all.push(Object.assign({spot:s.name,key:s.key,status:s.status},w))));
+  all.sort((a,b)=>a.t0-b.t0);
+  const best=all.slice().sort((a,b)=>RANK[b.tier]-RANK[a.tier]||b.score-a.score)[0];
+  let cards='';
+  if(best){cards+='<div class="card"><div class="k">Best window</div><div class="v">'+esc(best.day)+' '+esc(best.p_start)+'–'+esc(best.p_end)+'</div><div>'+esc(best.spot)+' '+chip(best.tier)+' · ~'+best.surf+' ft @ '+best.period+'s</div></div>';}
+  else cards+='<div class="card"><div class="k">Best window</div><div class="v">None in range</div><div>No rideable daylight hours at the visible spots</div></div>';
+  const nGo=all.filter(w=>w.tier==='GO').length,nM=all.filter(w=>w.tier==='MARGINAL').length,nX=all.filter(w=>w.tier==='MESSY').length;
+  cards+='<div class="card"><div class="k">Windows found</div><div class="v">'+all.length+'</div><div>'+nGo+' GO · '+nM+' marginal · '+nX+' messy</div></div>';
+  const v=vis();if(v.length){const mx=v.map(s=>({n:s.name,v:Math.max(...s.surf)})).sort((a,b)=>b.v-a.v)[0];
+    cards+='<div class="card"><div class="k">Peak est. surf in range</div><div class="v">'+mx.v+' ft</div><div>'+esc(mx.n)+'</div></div>';}
+  const cor=all.filter(w=>w.verdict==='corroborated').length,con=all.filter(w=>w.verdict==='contradicted').length;
+  cards+='<div class="card"><div class="k">Visual / social check</div><div class="v">'+cor+' ✓ · '+con+' ✗</div><div>windows corroborated · contradicted (rest are model-only)</div></div>';
+  if(P.meta.alerts&&P.meta.alerts.length)cards+='<div class="card"><div class="k">Active alerts</div><div class="v">'+P.meta.alerts.length+'</div><div>'+P.meta.alerts.slice(0,3).map(esc).join('<br>')+'</div></div>';
+  $('cards').innerHTML=cards;
+  const shown=all.slice(0,60);
+  $('wbody').innerHTML=shown.length?shown.map(w=>'<tr data-glean-id="win-'+w.key+'-'+w.t0+'"><td><span class="pw">'+esc(w.day)+' '+esc(w.p_start)+'–'+esc(w.p_end)+'</span><div class="sess">best hour '+esc(w.best)+' · session '+esc(w.start)+'–'+esc(w.end)+' ('+w.n_hours+' h)</div></td><td>'+esc(w.spot)+stBadge(w.status)+'</td><td>'+chip(w.tier)+'</td><td>'+w.surf+' ft @ '+w.period+' s'+(w.noaa!=null?'<div class="sub">NOAA Hs '+w.noaa+' ft'+(w.ncmp&&w.ncmp!=='agree'?' · <b style="color:#b3261e">'+w.ncmp+' than wind model</b>':w.ncmp==='agree'?' · agrees':'')+'</div>':'')+'</td><td>'+esc(w.dir)+' '+w.wind+' kt (g'+w.gust+')</td><td>'+cf(w.conf)+'</td><td>'+vd(w.verdict)+'</td><td>'+flags(w.flags)+'</td></tr>').join(''):'<tr><td colspan="8">No rideable daylight windows for the selected spots.</td></tr>';
+  $('wmore').textContent=all.length>60?('Showing first 60 of '+all.length+' windows (soonest first). Narrow the filters to see the rest.'):'';
+}
+
+// ---------- heatmap ----------
+const ov=echarts.init($('ov'));
+function drawHeat(){
+  const v=vis(),n=Math.min(F.span,P.spots[0].labels.length),L=P.spots[0].labels.slice(0,n);
+  $('ov').style.height=(v.length*22+78)+'px';ov.resize();
+  const data=[];v.forEach((s,yi)=>{for(let i=0;i<n;i++)data.push({value:[i,yi,RANK[s.tier[i]]],itemStyle:{opacity:s.day[i]?1:0.28},t:s.labels[i],s:s.surf[i],sc:s.score[i],w:s.wind[i],c:s.compass[i],cf:s.conf[i],nm:s.name,p:s.prime[i]});});
+  ov.setOption({animation:false,tooltip:{confine:true,formatter:p=>{const d=p.data;return '<b>'+esc(d.nm)+'</b><br>'+d.t+'<br>~'+d.s+' ft · score '+d.sc+'<br>'+d.c+' '+d.w+' kt · conf '+d.cf+(d.p?'<br><b>prime hour</b>':'');}},
+    grid:{left:190,right:12,top:8,bottom:44},
+    xAxis:{type:'category',data:L,splitArea:{show:false},axisLabel:{interval:(i,x)=>x.slice(-5)==='00:00'&&(+x.slice(-5,-3))%6===0,formatter:x=>x.slice(-5)==='00:00'?x.slice(0,3)+' '+x.slice(4,9):''},axisTick:{show:false}},
+    yAxis:{type:'category',data:v.map(s=>s.name+(s.status==='hunch'?' *':'')),inverse:true,axisLabel:{fontSize:11},axisTick:{show:false}},
+    visualMap:{show:false,type:'piecewise',dimension:2,pieces:[{value:3,color:COL.GO},{value:2,color:COL.MARGINAL},{value:1,color:COL.MESSY},{value:0,color:'#e6ebf3'}]},
+    series:[{type:'heatmap',data:data,itemStyle:{borderColor:'#fff',borderWidth:0.5}}]},true);
+}
+
+// ---------- spot detail ----------
+const main=echarts.init($('main'));let cur=P.spots[0];
+function runs(arr,labels){const out=[];let st=null;arr.forEach((v,i)=>{if(v&&st===null)st=i;if(!v&&st!==null){out.push([labels[st],labels[i-1]]);st=null}});if(st!==null)out.push([labels[st],labels[labels.length-1]]);return out;}
+function mainOpt(s){
+ const L=s.labels;
+ const nightAreas=s.nights.map(r=>[{xAxis:r[0],itemStyle:{color:'rgba(20,33,61,0.07)'}},{xAxis:r[1]}]);
+ const winAreas=s.windows.map(w=>[{xAxis:w.from,itemStyle:{color:COL[w.tier]+'26'}},{xAxis:w.to}]);
+ const primeAreas=runs(s.prime,L).map(r=>[{xAxis:r[0],itemStyle:{color:'rgba(20,33,61,0.16)',borderColor:'#14213d',borderWidth:1}},{xAxis:r[1]}]);
+ const areas=nightAreas.concat(winAreas).concat(primeAreas);
+ const lab={interval:(i,v)=>['00:00','06:00','12:00','18:00'].includes(v.slice(-5)),formatter:v=>v.slice(-5)==='00:00'?v.slice(0,3)+' '+v.slice(4,9):v.slice(-5).replace(/^0/,'')};
+ return {animation:false,
+  tooltip:{trigger:'axis',axisPointer:{type:'cross'},confine:true,
+   formatter:ps=>{const i=ps[0].dataIndex;return '<b>'+L[i]+'</b>'+(s.prime[i]?' · <b>prime</b>':'')+'<br>Est. surf: <b>'+s.surf[i]+' ft</b> @ '+s.period[i]+'s'+(s.noaa[i]!=null?'<br>Open water: NOAA <b>'+s.noaa[i]+' ft</b> vs wind model <b>'+s.open[i]+' ft</b>'+(s.ncmp[i]&&s.ncmp[i]!=='agree'?' <span style="color:#b3261e">(NOAA '+s.ncmp[i]+')</span>':' (agree)'):'')+'<br>Wind: '+s.compass[i]+' '+s.wind[i]+' kt (gust '+s.gust[i]+')<br>Score: <b>'+s.score[i]+'</b> · conf '+s.conf[i]+(s.flags[i].length?'<br><span style="color:#b3261e">'+s.flags[i].map(esc).join(', ')+'</span>':'')}},
+  axisPointer:{link:[{xAxisIndex:'all'}]},
+  legend:{top:0,data:s.noaa.some(v=>v!=null)?['Est. surf (beach face)','NOAA open-water Hs','Wind-model open-water Hs']:['Est. surf (beach face)'],textStyle:{fontSize:11,color:'#5b6b85'},selectedMode:false},
+  grid:[{left:48,right:48,top:26,height:'27%'},{left:48,right:48,top:'40%',height:'20%'},{left:48,right:48,top:'69%',height:'17%'}],
+  xAxis:[0,1,2].map(g=>({type:'category',gridIndex:g,data:L,boundaryGap:g===2,axisLabel:g===2?lab:{show:false},axisTick:{show:g===2},axisLine:{lineStyle:{color:'#b8c4d6'}}})),
+  yAxis:[{type:'value',gridIndex:0,name:'Est. surf (ft)',min:0,splitLine:{lineStyle:{color:'#eef2f8'}}},
+         {type:'value',gridIndex:1,name:'Wind (kt)',min:0,splitLine:{lineStyle:{color:'#eef2f8'}}},
+         {type:'value',gridIndex:2,name:'Score',min:0,max:100,splitLine:{lineStyle:{color:'#eef2f8'}}}],
+  series:[
+   {name:'Est. surf (beach face)',type:'line',xAxisIndex:0,yAxisIndex:0,showSymbol:false,smooth:true,data:s.surf,lineStyle:{color:'#2a6fdb',width:2},areaStyle:{color:'rgba(42,111,219,.25)'},markArea:{silent:true,data:areas}},
+   {name:'NOAA open-water Hs',type:'line',xAxisIndex:0,yAxisIndex:0,showSymbol:false,data:s.noaa,connectNulls:false,lineStyle:{color:'#0b7a9e',width:2,type:'dashed'},itemStyle:{color:'#0b7a9e'}},
+   {name:'Wind-model open-water Hs',type:'line',xAxisIndex:0,yAxisIndex:0,showSymbol:false,data:s.noaa.some(v=>v!=null)?s.open:[],lineStyle:{color:'#8a97ad',width:1.5,type:'dotted'},itemStyle:{color:'#8a97ad'}},
+   {name:'Wind',type:'line',xAxisIndex:1,yAxisIndex:1,showSymbol:false,data:s.wind,lineStyle:{color:'#14213d',width:2},
+     markLine:{silent:true,symbol:'none',lineStyle:{color:'#c0603a',type:'dotted'},label:{formatter:'20 kt',position:'insideEndTop'},data:[{yAxis:20}]},markArea:{silent:true,data:nightAreas}},
+   {name:'Gust',type:'line',xAxisIndex:1,yAxisIndex:1,showSymbol:false,data:s.gust,lineStyle:{color:'#14213d',width:1,type:'dashed',opacity:.6}},
+   {name:'Dir',type:'scatter',xAxisIndex:1,yAxisIndex:1,data:s.wind.map((v,i)=>({value:v,label:{show:i%3===0,formatter:s.compass[i],position:'top',fontSize:9,color:'#5b6b85'}})),symbolSize:3,itemStyle:{color:'#14213d'}},
+   {name:'Score',type:'bar',xAxisIndex:2,yAxisIndex:2,data:s.score.map((v,i)=>({value:v,itemStyle:{color:v>=50?COL.GO:v>=35?COL.MARGINAL:v>=15?COL.MESSY:'#c9d3e2'}})),
+     markLine:{silent:true,symbol:'none',lineStyle:{type:'dotted'},data:[{yAxis:35,lineStyle:{color:COL.MARGINAL}},{yAxis:50,lineStyle:{color:COL.GO}}],label:{show:false}},markArea:{silent:true,data:nightAreas}}
+  ]};}
+function strip(s){
+  const days=[];const idx={};
+  s.labels.forEach((l,i)=>{const d=l.slice(0,9);if(!(d in idx)){idx[d]=days.length;days.push({d:d,cells:Array(24).fill(-1)});}days[idx[d]].cells[+l.slice(-5,-3)]=i;});
+  let h='<div></div>'+[...Array(24).keys()].map(x=>'<div class="h">'+(x%3===0?(x===0?'12a':x<12?x+'a':x===12?'12p':(x-12)+'p'):'')+'</div>').join('');
+  days.forEach(r=>{h+='<div class="d">'+esc(r.d)+'</div>';r.cells.forEach(i=>{
+    if(i<0){h+='<div></div>';return;}
+    const t=s.tier[i],c=['cell'];if(t)c.push(t);else c.push('t0');if(!s.day[i])c.push('night');if(s.prime[i])c.push('prime');if(s.conf[i]==='low')c.push('lowc');
+    const v=s.surf[i];h+='<div class="'+c.join(' ')+'" title="'+esc(s.labels[i]+' · ~'+v+' ft · '+s.compass[i]+' '+s.wind[i]+' kt · score '+s.score[i]+' · conf '+s.conf[i])+'">'+(v>=0.5?v.toFixed(v>=10?0:1):'')+'</div>';});});
+  $('strip').innerHTML=h;}
+function evCard(s){
+  const e=s.evidence;let h='';
+  const cams=(e&&e.cams)||[];
+  h+='<div class="c"><b>Verdict</b> '+vd(e?e.verdict:'model-only')+'<div class="sub" style="margin-top:4px">'+(e?'Model says <b>'+e.model+'</b> (~'+e.model_surf_ft+' ft) as of the evidence time.':'No evidence run for this spot.')+'</div>'
+    +(e&&e.agree.length?'<h3>Agrees</h3>'+e.agree.map(x=>'<div>✓ '+esc(x)+'</div>').join(''):'')
+    +(e&&e.disagree.length?'<h3>Disagrees</h3>'+e.disagree.map(x=>'<div>✗ '+esc(x)+'</div>').join(''):'')
+    +(e&&e.notes.length?'<h3>Notes</h3>'+e.notes.map(x=>'<div>• '+esc(x)+'</div>').join(''):'')
+    +(!e||(!e.agree.length&&!e.disagree.length)?'<div class="sub" style="margin-top:6px">Nothing usable yet: register a camera for this spot (<code>cams.local.json</code>), run <code>--capture</code> on a schedule, add posts (<code>posts.manual.json</code> or Reddit creds), or <b>reply to a digest email</b> with a note and/or photos.</div>':'')+'</div>';
+  cams.forEach(c=>{h+='<div class="c"><b>'+esc(c.name)+'</b> <span class="sub">('+esc(c.kind)+')</span>'+(c.thumb?'<img alt="latest frame" src="'+c.thumb+'">':'')
+    +'<div>Status: <b>'+esc(c.status)+'</b>'+(c.age_min!=null?' · '+c.age_min+' min old':'')+'</div>'
+    +'<div>Looks: <b>'+esc(c.state||'–')+'</b>'+(c.whitewater!=null?' · whitewater '+c.whitewater:'')+(c.quality&&c.quality!=='ok'?' · '+esc(c.quality):'')+'</div>'
+    +'<div class="sub">'+(c.knn?'Closest labelled archive frames from this cam: <b>'+esc(c.knn)+'</b>':'Archive comparison: '+esc(c.knn_note||'not available'))+'</div>'+(c.page?'<div><a href="'+esc(c.page)+'" target="_blank" rel="noopener">camera page</a></div>':'')+'</div>';});
+  const ps=(e&&e.posts)||[];
+  if(ps.length)h+='<div class="c"><b>Posts &amp; your reports near this time</b>'+ps.map(p=>'<div style="margin-top:6px">'+esc(p.t)+' · '+(p.mine?'✉ ':'')+esc(p.source)+' · <b>'+esc(p.tag)+'</b>'+(p.ft?' · '+p.ft[0]+'–'+p.ft[1]+' ft':'')+'<div class="sub">“'+esc(p.text)+'”'+(p.url?' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">link</a>':'')+(p.photo?'<br>'+esc(p.photo):'')+'</div>'+(p.thumb?'<img alt="emailed photo" src="'+p.thumb+'">':'')+'</div>').join('')+'</div>';
+  $('ev').innerHTML=h;}
+function noaaNote(s){
+  const has=s.noaa.some(v=>v!=null);
+  if(!has){$('noaaNote').innerHTML='<b>NOAA wave guidance:</b> not available for this spot'+(s.region.indexOf('ON')===0?' (Ontario has no NWS grid).':' in this run (the NWS grid returned no wave layer here).');return;}
+  const idx=s.noaa.map((v,i)=>v!=null&&s.day[i]?i:-1).filter(i=>i>=0);const n=idx.length||1;
+  const agree=idx.filter(i=>s.ncmp[i]==='agree').length,hi=idx.filter(i=>s.ncmp[i]==='higher').length,lo=idx.filter(i=>s.ncmp[i]==='lower').length;
+  $('noaaNote').innerHTML='<b>NOAA wave guidance</b> (NWS gridpoint, from NOAA’s Great Lakes WAVEWATCH III) is the dashed teal line; the dotted grey line is what the wind model thinks open-water Hs is. They are <b>open-water significant heights</b> - bigger than the beach-face estimate in blue, which also accounts for beach angle and the face-height factor. Daylight hours: agree <b>'+agree+'</b> · NOAA higher <b>'+hi+'</b> · NOAA lower <b>'+lo+'</b> of '+idx.length+'. A big gap flags the hour and lowers confidence; it does not change the score unless <code>--tune noaa_weight=0.5</code> is set.';}
+function showSpot(k){cur=P.spots.find(s=>s.key===k)||P.spots[0];$('spotSel').value=cur.key;noaaNote(cur);
+ main.setOption(mainOpt(cur),true);strip(cur);evCard(cur);
+ $('spotnote').innerHTML='<b>'+esc(cur.name)+'</b> '+stBadge(cur.status)+' · '+esc(cur.region)+' · faces ~'+cur.facing+'° · ~'+cur.km+' km from Buffalo (straight line) · sources: '+esc(cur.sources.join(', '))+'<br>'+esc(cur.note);
+ $('links').innerHTML='Cross-check: '+(cur.links.length?cur.links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>').join(' · '):'<span class="sub">no verified spot-page link</span>');}
+function fillSelect(){const v=vis();const keep=cur&&v.find(s=>s.key===cur.key)?cur.key:(v[0]||P.spots[0]).key;
+ $('spotSel').innerHTML=regions.filter(r=>F.reg.has(r)).map(r=>'<optgroup label="'+esc(r)+'">'+v.filter(s=>s.region===r).map(s=>'<option value="'+s.key+'">'+esc(s.name)+(s.status==='hunch'?' (hunch)':'')+'</option>').join('')+'</optgroup>').join('');
+ showSpot(keep);}
+$('spotSel').addEventListener('change',e=>showSpot(e.target.value));
+function renderAll(){renderWindows();drawHeat();fillSelect();}
+renderAll();
+(function(){const m=/spot=([a-z_]+)/.exec(location.hash||'');if(m&&P.spots.find(s=>s.key===m[1])){showSpot(m[1]);setTimeout(()=>{const e=$('spotSel');if(e&&e.scrollIntoView)e.scrollIntoView();},50);}})();
+window.addEventListener('resize',()=>{main.resize();ov.resize()});
+
+// ---------- extras ----------
+const X=P.extras||{};
+$('statusTbl').innerHTML='<thead><tr><th>Capability</th><th>State</th><th>Notes</th></tr></thead><tbody>'+(X.status||[]).map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody>';
+$('camDir').innerHTML='<thead><tr><th>Source</th><th>Type</th><th>Notes</th></tr></thead><tbody>'+(X.cam_directory||[]).map(r=>'<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a></td><td>'+esc(r.kind)+'</td><td>'+esc(r.note)+'</td></tr>').join('')+'</tbody>';
+const leads=X.leads||[];
+$('leads').innerHTML=leads.length?'<table class="mini"><thead><tr><th>Date</th><th>Spot</th><th>Claim</th><th>Source & confidence</th><th>Model hindcast</th></tr></thead><tbody>'+leads.map(l=>'<tr><td>'+esc(l.date)+'</td><td>'+esc(l.spot)+'</td><td>'+esc(l.claim)+'</td><td><a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.source)+'</a><div class="sub">'+esc(l.confidence)+'</div></td><td>'+(l.result?(l.result.ok?(l.result.agree?'✓ agrees':'✗ disagrees')+' · peak ~'+l.result.peak_surf_ft+' ft ('+esc(l.result.tier)+')':esc(l.result.reason||'')):'<span class="sub">not run (needs internet: <code>--validate</code>)</span>')+'</td></tr>').join('')+'</tbody></table>'+(X.calib?'<div class="note"><b>Calibration hint:</b> '+esc(JSON.stringify(X.calib))+'</div>':'')+'<div class="note">These are leads found in press/Reddit, not verified session logs. Add your own sessions to <code>known_sessions.json</code> (date, spot, claim, what you rode) - that is the dataset that actually calibrates the model.</div>':'<div class="note">No known sessions loaded.</div>';
+let cd='';
+const sc=X.scout||[];
+cd+='<h3>Exposure screen (geometry only, not bathymetry)</h3>'+(sc.length?'<table class="mini"><thead><tr><th>Approx. location</th><th>Faces</th><th>Energy index</th><th>Open aperture</th></tr></thead><tbody>'+sc.map(c=>'<tr><td>'+c.lat+', '+c.lon+'</td><td>'+c.face+'°</td><td>'+c.energy.toFixed(1)+'</td><td>'+c.aperture_deg+'°</td></tr>').join('')+'</tbody></table>':'<div class="note">Not run.</div>')+'<div class="note">'+esc(X.scout_note||'')+'</div>';
+const un=X.unplaced||[];
+if(un.length)cd+='<h3>Listings I could not place (need coordinates)</h3><table class="mini"><tbody>'+un.map(u=>'<tr><td><a href="'+esc(u.url)+'" target="_blank" rel="noopener">'+esc(u.name)+'</a> <span class="sub">'+esc(u.source)+'</span></td><td>'+esc(u.why)+'</td></tr>').join('')+'</tbody></table>';
+const osm=X.osm||[];
+if(osm.length)cd+='<h3>OpenStreetMap candidates not already in the list</h3><table class="mini"><tbody>'+osm.slice(0,25).map(o=>'<tr><td>'+esc(o.name)+'</td><td>'+esc(o.kind)+'</td><td>'+o.lat.toFixed(4)+', '+o.lon.toFixed(4)+'</td></tr>').join('')+'</tbody></table>';
+$('cands').innerHTML=cd;
+const o=P.meta.obs||[];let oh='';
+if(o.length)oh+='<table><thead><tr><th>Station</th><th>Latest (UTC)</th><th>Wind</th><th>Waves</th><th>Water</th></tr></thead><tbody>'+o.map(r=>'<tr><td>'+esc(r.id)+' <span class="sub">'+esc(r.name)+'</span></td><td>'+esc(r.t)+'</td><td>'+esc(r.wind)+'</td><td>'+esc(r.wave)+'</td><td>'+esc(r.wtmp)+'</td></tr>').join('')+'</tbody></table>';
+else oh+='<div class="note">No buoy observations loaded (offline/demo, or buoys are out of the water for winter).</div>';
+if(P.meta.level)oh+='<div class="note"><b>Buffalo lake level:</b> '+esc(P.meta.level)+'</div>';
+if(P.meta.errors&&P.meta.errors.length)oh+='<div class="note" style="color:#8a1c12"><b>Data issues:</b> '+P.meta.errors.map(esc).join(' · ')+'</div>';
+$('obs').innerHTML=oh;
+$('foot').innerHTML='<b>How to read this.</b> Waves are a fetch-and-duration wind-swell estimate (SPM growth, scaled for a shallow lake) with decaying residual swell; heights are rough and rank hours/spots rather than replace buoy reads or Surfline. Score = size × period × wind quality; GO ≥ 50, MARGINAL ≥ 35, MESSY = ≥ 3 ft but wind-wrecked. Wind comes from NWS (US spots) and Open-Meteo (all spots; the only source for Ontario) and is blended; NOAA/NWS wave guidance is shown as a second opinion on open-water height (US spots only); hours where they disagree, or that are >36/72 h out, are marked lower confidence. Daylight only (sunrise–sunset ± 20 min). <b>Hunch</b> spots are not on Surfline or Surf-Forecast and have not been checked on the water. Lake water is ~high 40s °F in winter: wear a 5/4 + hood/boots/gloves, never surf alone, and check local rules, access and ice/road conditions.';
+</script></body></html>

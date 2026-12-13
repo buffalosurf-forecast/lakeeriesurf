@@ -1,0 +1,20 @@
+[
+  {
+    "id": "wkbw-2022-01-06",
+    "spot": "hamburg",
+    "date": "2022-01-06",
+    "claim": "active",
+    "confidence": "article date; session may be the same day or the day before",
+    "source": "WKBW: 'Before lake-effect blast, surfers hit the waves of Lake Erie' (Jan 6, 2022)",
+    "url": "https://www.wkbw.com/news/local-news/before-lake-effect-blast-surfers-hit-the-waves-of-lake-erie"
+  },
+  {
+    "id": "reddit-buffalo-2023-11-13",
+    "spot": "hamburg",
+    "date": "2023-11-13",
+    "claim": "active",
+    "confidence": "post date only; the post asks about / mentions surfing Hamburg & Sturgeon Point, not a confirmed session",
+    "source": "r/Buffalo: 'Surfing Lake Erie' (Nov 13, 2023)",
+    "url": "https://www.reddit.com/r/Buffalo/comments/17u0c0s/surfing_lake_erie/"
+  }
+]
