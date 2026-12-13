@@ -226,7 +226,8 @@ function noaaNote(s){
 function showSpot(k){cur=P.spots.find(s=>s.key===k)||P.spots[0];$('spotSel').value=cur.key;noaaNote(cur);
  main.setOption(mainOpt(cur),true);strip(cur);evCard(cur);
  $('spotnote').innerHTML='<b>'+esc(cur.name)+'</b> '+stBadge(cur.status)+' · '+esc(cur.region)+' · faces ~'+cur.facing+'° · ~'+cur.km+' km from Buffalo (straight line) · sources: '+esc(cur.sources.join(', '))+'<br>'+esc(cur.note);
- $('links').innerHTML='Cross-check: '+(cur.links.length?cur.links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>').join(' · '):'<span class="sub">no verified spot-page link</span>');}
+ const ll=cur.lat+','+cur.lon;
+ $('links').innerHTML='<b>Location</b> (approximate): '+cur.lat.toFixed(4)+', '+cur.lon.toFixed(4)+' · <a href="https://www.google.com/maps/@?api=1&map_action=map&center='+ll+'&zoom=17&basemap=satellite" target="_blank" rel="noopener">satellite map</a> · <a href="https://www.google.com/maps/search/?api=1&query='+ll+'" target="_blank" rel="noopener">pin in Google Maps</a> · <a href="https://www.openstreetmap.org/?mlat='+cur.lat+'&mlon='+cur.lon+'#map=16/'+ll.replace(',','/')+'" target="_blank" rel="noopener">OpenStreetMap</a><br>Cross-check: '+(cur.links.length?cur.links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>').join(' · '):'<span class="sub">no verified spot-page link</span>');}
 function fillSelect(){const v=vis();const keep=cur&&v.find(s=>s.key===cur.key)?cur.key:(v[0]||P.spots[0]).key;
  $('spotSel').innerHTML=regions.filter(r=>F.reg.has(r)).map(r=>'<optgroup label="'+esc(r)+'">'+v.filter(s=>s.region===r).map(s=>'<option value="'+s.key+'">'+esc(s.name)+(s.status==='hunch'?' (hunch)':'')+'</option>').join('')+'</optgroup>').join('');
  showSpot(keep);}

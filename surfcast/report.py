@@ -38,7 +38,7 @@ def build_payload(results: dict, windows: dict, meta: dict, evidence: dict = Non
                 prime.add(t); t += timedelta(hours=1)
         spots.append({
             "key": key, "name": spot.name, "note": spot.note, "facing": spot.face, "region": spot.region, "status": spot.status,
-            "sources": list(spot.sources), "km": spot.km_from_buffalo,
+            "sources": list(spot.sources), "km": spot.km_from_buffalo, "lat": spot.lat, "lon": spot.lon,
             "links": [list(l) for l in spot.links],
             "labels": labels,
             "surf": [round(h.surf_ft, 1) for h in hours],
