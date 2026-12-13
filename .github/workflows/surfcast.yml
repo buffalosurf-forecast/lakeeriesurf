@@ -1,0 +1,63 @@
+# Builds the surf report on a schedule, publishes it to GitHub Pages, and emails the digest.
+name: surfcast
+on:
+  schedule:
+    - cron: "7 2,3,9,10,13,14,16,17,19,20 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build report and send email
+        env:
+          SURFCAST_CONTACT: ${{ secrets.SURFCAST_CONTACT }}
+          SURFCAST_SMTP_HOST: ${{ vars.SURFCAST_SMTP_HOST }}
+          SURFCAST_SMTP_PORT: ${{ vars.SURFCAST_SMTP_PORT }}
+          SURFCAST_SMTP_USER: ${{ secrets.SURFCAST_SMTP_USER }}
+          SURFCAST_SMTP_PASS: ${{ secrets.SURFCAST_SMTP_PASS }}
+          SURFCAST_MAIL_TO: ${{ secrets.SURFCAST_MAIL_TO }}
+          SURFCAST_SUBSCRIBERS: ${{ secrets.SURFCAST_SUBSCRIBERS }}
+          SURFCAST_REPORT_URL: ${{ vars.SURFCAST_REPORT_URL }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USER_AGENT: ${{ vars.REDDIT_USER_AGENT }}
+          SURFCAST_REPORT_SENDERS: ${{ secrets.SURFCAST_REPORT_SENDERS }}
+          SURFCAST_REPORT_INBOX: ${{ vars.SURFCAST_REPORT_INBOX }}
+          SURFCAST_IMAP_HOST: ${{ vars.SURFCAST_IMAP_HOST }}
+          SURFCAST_PUBLIC_PHOTOS: ${{ vars.SURFCAST_PUBLIC_PHOTOS }}
+        run: |
+          mkdir -p site
+          GUARD=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then GUARD="--only-at-et 22,5,9,12,15"; fi
+          python run_surfcast.py --live --evidence --out site/index.html --notify $GUARD
+      - name: Skip publish when the hour guard skipped the run
+        id: have
+        run: test -f site/index.html && echo "ok=1" >> "$GITHUB_OUTPUT" || echo "ok=0" >> "$GITHUB_OUTPUT"
+      - if: steps.have.outputs.ok == '1'
+        uses: actions/configure-pages@v5
+      - if: steps.have.outputs.ok == '1'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - if: steps.have.outputs.ok == '1'
+        id: deploy
+        uses: actions/deploy-pages@v4
